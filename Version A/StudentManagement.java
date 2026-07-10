@@ -21,17 +21,18 @@ public class StudentManagement {
       System.out.print("Enter Student Course: ");
       String var4 = this.sc.nextLine();
       this.students[this.count] = new Student(var1, var2, var3, var4);
-      ++this.count;
+      this.count++;
       System.out.println("Student added successfully!");
    }
 
    public void viewStudents() {
       if (this.count == 0) {
          System.out.println("No students available.");
-      } else {
+      } 
+      else {
          System.out.println("\n===== Student List =====");
 
-         for(int var1 = 0; var1 < this.count; ++var1) {
+         for(int var1 = 0; var1 < this.count; var1++) {
             this.students[var1].displayStudent();
          }
 
@@ -42,7 +43,7 @@ public class StudentManagement {
       System.out.print("Enter Student ID to Search: ");
       int var1 = this.sc.nextInt();
 
-      for(int var2 = 0; var2 < this.count; ++var2) {
+      for(int var2 = 0; var2 < this.count; var2++) {
          if (this.students[var2].getStudentId() == var1) {
             System.out.println("Student Found:");
             this.students[var2].displayStudent();
@@ -58,7 +59,7 @@ public class StudentManagement {
       int var1 = this.sc.nextInt();
       this.sc.nextLine();
 
-      for(int var2 = 0; var2 < this.count; ++var2) {
+      for(int var2 = 0; var2 < this.count; var2++) {
          if (this.students[var2].getStudentId() == var1) {
             System.out.print("Enter New Name: ");
             this.students[var2].setName(this.sc.nextLine());
@@ -79,14 +80,14 @@ public class StudentManagement {
       System.out.print("Enter Student ID to Delete: ");
       int var1 = this.sc.nextInt();
 
-      for(int var2 = 0; var2 < this.count; ++var2) {
+      for(int var2 = 0; var2 < this.count; var2++) {
          if (this.students[var2].getStudentId() == var1) {
-            for(int var3 = var2; var3 < this.count - 1; ++var3) {
+            for(int var3 = var2; var3 < this.count - 1; var3++) {
                this.students[var3] = this.students[var3 + 1];
             }
 
             this.students[this.count - 1] = null;
-            --this.count;
+            this.count--;
             System.out.println("Student deleted successfully!");
             return;
          }
